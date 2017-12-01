@@ -1,6 +1,6 @@
 ## mod\_authnz\_external and mod\_auth\_external ##
 
-**Current Maintainer**: [Jan Wolter](http://unixpapa.com) ([E-Mail](http://www.unixpapa.com/white.cgi))
+<b>Previous Maintainer</b>: [Jan Wolter](http://unixpapa.com) (deceased)
 <br>
 <b>Previous Maintainer</b>: Tyler Allison (allison@nas.nasa.gov)<br>
 <br>
@@ -28,7 +28,7 @@ The obvious disadvantage of using <code>mod_auth*_external</code> is that each a
 <tr><td> Apache 2.2 </td><td> mod_authnz_external 3.1.x or 3.2.x </td></tr>
 <tr><td> Apache 2.4 </td><td> mod_authnz_external 3.3.x </td></tr></tbody></table>
 
-The addition of "<code>nz</code>" to the module name in recent releases reflects the fact that the module has been redesigned to fit into the <a href='AuthNZ.md'>new authentication architecture</a> introduced by Apache, in which top level authentication modules named <code>mod_auth_basic</code> and <code>mod_auth_digest</code> call lower level modules with names like <code>mod_authn_file</code> and <code>mod_authn_dbm</code>.<br>
+The addition of "<code>nz</code>" to the module name in recent releases reflects the fact that the module has been redesigned to fit into the <a href='AuthNZ'>new authentication architecture</a> introduced by Apache, in which top level authentication modules named <code>mod_auth_basic</code> and <code>mod_auth_digest</code> call lower level modules with names like <code>mod_authn_file</code> and <code>mod_authn_dbm</code>.<br>
 <br>
 <h3>Windows, OS2, Netware, etc</h3>
 Version 3.2.0 of <code>mod_authnz_external</code> was redesigned to avoid all unix system calls and work entirely through the Apache API.  In theory it should now work on any operating system supported by Apache, including Windows.  However, I do not know that anyone has tried this.  If you experiment with this, please let us know the results.<br>
@@ -40,18 +40,3 @@ Version 3.2.0 of <code>mod_authnz_external</code> was redesigned to avoid all un
 Older versions of <code>mod_auth_external</code> would by default pass logins and passwords into the authentication module using environment variables.  This is insecure on some versions of Unix where the contents of environment variables are visible on a 'ps -e' command.  In more recent versions, the default is to use a pipe to pass sensitive data.  This is secure on all versions of Unix, and is recommended in all installations.<br>
 <br>
 People using <code>mod_auth*_external</code> with pwauth to authenticate from system password databases should be aware of the innate <a href='http://code.google.com/p/pwauth/wiki/Risks'>security risks</a> involved in doing this.<br>
-<br>
-<h2>Wiki Pages</h2>
-<ul><li><a href='AuthList.md'>List of Available Authenticators</a>
-</li><li><a href='HistoryNotes.md'>Historical License and Version Notes</a>
-</li><li><a href='AuthNZ.md'>A Brief Explanation of the Apache Authn/z Architecture</a>
-</li><li><a href='Links.md'>Links to Related Software</a>
-</li><li><a href='FutureFeatures.md'>Ideas for Future Improvements to Mod_authnz_external</a></li></ul>
-
-<ul><li><a href='Installation.md'>How to Install the Module into Apache</a>
-</li><li><a href='Configuration.md'>How to Configure External Authenticators and Group Checkers</a>
-</li><li><a href='AuthHowTo.md'>How to Write an External Authenticator or Group Checker</a>
-</li><li><a href='HardCode.md'>How to Write an Internal Authentication Function</a>
-</li><li><a href='UpgradeToNZ.md'>Upgrading from Mod_auth_external to Mod_authnz_external</a></li></ul>
-
-<ul><li><a href='ModAuthzUnixGroup.md'>Unix Group Checking with the Mod_authz_unixgroup Module</a>
