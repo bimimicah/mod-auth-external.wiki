@@ -239,13 +239,20 @@ Normally, if a group authentication fails, then `mod_authnz_external` will retur
 AuthzSendForbiddenOnFailure On
 ```
 
-### 3.5. Interactions with Other Authenticators ###
+### 3.5. Using Group Checking Independent of User Checking ###
+
+Normally, the group authorization process checks that a user was successfully authenticated by the user authentication module before actually running the external group checking program.  This may be undesirable if your goal is to use mod_authz_external on its own as a group checker, without any user checking. You can use the following directive in your Apache config to disable the user authentication check:
+```
+GroupExternalAuthNCheck Off
+```
+
+### 3.6. Interactions with Other Authenticators ###
 
 It is possible to configure more than one different authentication module. The arbitration between modules these days is entirely under the control of mod\_auth\_basic and mod\_authz\_core. All the old business of declaring modules authoritative on unauthoritative is gone.
 
 See the Apache manual pages on `mod_authn_basic` and `mod_authz_core` for more information.
 
-### 3.6. Use with Mod\_Authz\_Socache ###
+### 3.7. Use with Mod\_Authz\_Socache ###
 
 Mod\_authnz\_external version 3.3.1 and later can be used with the new Apache 2.4 mod\_authn\_socache module, which caches authentications. If you do this, then after a successful authentication, mod\_socache will remember the user for a settable time (5 minutes by default) and not rerun the external authenticator again to check their password until after the timeout.  This can be a very substantial performance improvement.
 
@@ -274,7 +281,7 @@ And that should do it. You should see many fewer runs of the external authentica
 
 _Note: As of Apache 2.3.14-beta, mod\_authn\_socache will dump core if you try to configure it from a .htaccess file. You must configure it from a `<Directory>` block in the httpd.conf file. A fix has been added to the development release which will enable it to be configured from a .htaccess file if and only if you have a "AuthnCacheEnable" directive in the httpd.conf file. This is stupid, and I hope it will be changed before this is out of beta._
 
-### 3.7. Old Directives ###
+### 3.8. Old Directives ###
 
 Some of the directives mentioned above used to have different names. The old names still work for backward compatibility.
 
