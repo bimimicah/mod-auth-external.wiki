@@ -5,6 +5,7 @@ Before installing, note the following:
   * These instructions are for the current version of `mod_authnz_external`.  The installation procedure for older versions is very similar, and is documented in the INSTALLATION file included in the distribution.
 
   * Make sure that you are using the correct version of `mod_auth_external` for your version of Apache:
+
 | Apache 2.4 | mod\_authnz\_external-3.3.x |
 |:-----------|:----------------------------|
 | Apache 2.2 | mod\_authnz\_external-3.1.x or mod\_authnz\_external-3.2.x |
