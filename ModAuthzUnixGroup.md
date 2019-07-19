@@ -1,11 +1,11 @@
 # Mod\_authz\_unixgroup #
 
-**Author and Maintainer:** Jan Wolter [email](http://www.unixpapa.com/white.cgi)<br>
+**Author and Former Maintainer:** Jan Wolter (http://www.unixpapa.com, deceased)<br>
 <b>Mailing List:</b> <a href='http://groups.google.com/group/mod_auth_external'>mod_auth_external@googlegroups.com</a>
 
 <h2>Introduction:</h2>
 
-<code>Mod_Authz_Unixgroup</code> is a unix group access control module for Apache 2.1 and later. If you are having users authenticate with real Unix login ID over the net, using something like my <a href='http://code.google.com/p/mod-auth-external'>mod_authnz_external</a> / <a href='http://code.google.com/p/pwauth'>pwauth\</a> combination, and you want to do access control based on unix group membership, then <code>mod_authz_unixgroup</code> is exactly what you need.<br>
+<code>Mod_Authz_Unixgroup</code> is a unix group access control module for Apache 2.1 and later. If you are having users authenticate with real Unix login ID over the net, using something like my <a href='https://github.com/phokz/mod-auth-external'>mod_authnz_external</a> / <a href='http://code.google.com/p/pwauth'>pwauth</a> combination, and you want to do access control based on unix group membership, then <code>mod_authz_unixgroup</code> is exactly what you need.<br>
 <br>
 There are different versions of mod_authz_unixgroup for different Apache releases:<br>
 <br>
