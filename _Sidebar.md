@@ -1,3 +1,4 @@
+#### [Wiki Home](https://github.com/phokz/mod-auth-external/wiki)
 #### Background Information
 <ul><li><a href='AuthList'>List of Available Authenticators</a>
 </li><li><a href='HistoryNotes'>Historical License and Version Notes</a>
