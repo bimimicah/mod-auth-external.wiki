@@ -2,9 +2,11 @@
 
 <b>Previous Maintainer</b>: [Jan Wolter](http://unixpapa.com) (deceased)
 <br>
-<b>Previous Maintainer</b>: Tyler Allison (allison@nas.nasa.gov)<br>
+<b>Previous Maintainer</b>: Tyler Allison (allison@nas.nasa.gov)
 <br>
-<b>Original Author</b>: <a href='http://www.unixtools.org/~nneul/'>Nathan Neulinger</a> (nneul@umr.edu)<br>
+<b>Original Author</b>: <a href='http://www.unixtools.org/~nneul/'>Nathan Neulinger</a> (nneul@umr.edu)
+<br>
+<b>Other Contributors</b>: See [CONTRIBUTORS](https://github.com/phokz/mod-auth-external/blob/master/mod_authnz_external/CONTRIBUTORS)
 <br>
 <br>
 <code>Mod_authnz_external</code> and <code>mod_auth_external</code> are flexible tools for building custom basic authentication systems for the <a href='http://httpd.apache.org'>Apache HTTP Daemon</a>.  "Basic Authentication" is a type of authentication built into the HTTP protocol, in which the browser automatically pops up a login box when the user requests a protected resource, and the login ids and passwords entered are checked by Apache. <code>Mod_auth*_external</code> allows the password checking normally done inside Apache to be done by an separate external program running outside of Apache.  This is useful in either of two situations:<br>
