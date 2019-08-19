@@ -6,11 +6,13 @@ Before installing, note the following:
 
   * Make sure that you are using the correct version of `mod_auth_external` for your version of Apache:
 
-| Apache 2.4 | mod\_authnz\_external-3.3.x |
-|:-----------|:----------------------------|
-| Apache 2.2 | mod\_authnz\_external-3.1.x or mod\_authnz\_external-3.2.x |
-| Apache 2.0 | mod\_auth\_external-2.2.x |
-| Apache 1.3 | mod\_auth\_external-2.1.x |
+
+<table><thead><th>Apache Version</th><th>mod_authnz_external Version</th></thead><tbody>
+<tr><td> <u>Apache 2.4</u> </td><td> <u>mod_authnz_external 3.3.x</u> </td></tr>
+<tr><td> Apache 2.2 </td><td> mod_authnz_external 3.1.x or 3.2.x </td></tr>
+<tr><td> Apache 2.0 </td><td> mod_auth_external 2.2.x </td></tr>
+<tr><td> Apache 1.3 </td><td> mod_auth_external 2.1.x </td></tr>
+</tbody></table>
 
 > You can check your apache version by running it from the command line with the -v flag.
 
@@ -31,6 +33,11 @@ Before installing, note the following:
 > This page gives instructions only for installing Apache as a dynamically loaded module.  There are instructions for installing it statically in the INSTALLATION file in the distribution, but it has been so long since I have done this, that I do not know if they are still correct.
 
 ## Step-by-Step Directions ##
+
+### Windows builds ###
+
+* <u>Skip the instructions below, they are for Unix-based systems (e.g. linux, MacOS) only.</u><br/>
+* Instead, use the nmake makefile <code>Makefile.win</code> in the master branch.
 
 ### (1) Check if Dynamically Loaded Modules are Supported ###
 
@@ -84,6 +91,10 @@ apachectl restart
 For some systems which doesn't have `apachectl`, you'll want to manually run the startup script for apache.  The locations of these vary somewhat in different Unix systems, but they typically are something like this:
 ```
 /etc/init.d/httpd restart
+```
+For machines with systemd-based service management (e.g. RHEL, CentOS), the command is:
+```
+systemctl restart httpd
 ```
 
 ### (7) Test It ###
