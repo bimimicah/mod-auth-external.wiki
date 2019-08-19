@@ -25,15 +25,20 @@ The obvious disadvantage of using <code>mod_auth*_external</code> is that each a
 
 <h3>Apache Versions</h3>
 
-<table><thead><th> Apache 1.3 </th><th> mod_auth_external 2.1.x </th></thead><tbody>
-<tr><td> Apache 2.0 </td><td> mod_auth_external 2.2.x </td></tr>
+<table><thead><th>Apache Version</th><th>mod_authnz_external Version</th></thead><tbody>
+<tr><td> Apache 2.4 </td><td> mod_authnz_external 3.3.x </td></tr>
 <tr><td> Apache 2.2 </td><td> mod_authnz_external 3.1.x or 3.2.x </td></tr>
-<tr><td> Apache 2.4 </td><td> mod_authnz_external 3.3.x </td></tr></tbody></table>
+<tr><td> Apache 2.0 </td><td> mod_auth_external 2.2.x </td></tr>
+<tr><td> Apache 1.3 </td><td> mod_auth_external 2.1.x </td></tr>
+</tbody></table>
 
 The addition of "<code>nz</code>" to the module name in recent releases reflects the fact that the module has been redesigned to fit into the <a href='AuthNZ'>new authentication architecture</a> introduced by Apache, in which top level authentication modules named <code>mod_auth_basic</code> and <code>mod_auth_digest</code> call lower level modules with names like <code>mod_authn_file</code> and <code>mod_authn_dbm</code>.<br>
 <br>
-<h3>Windows, OS2, Netware, etc</h3>
-Version 3.2.0 of <code>mod_authnz_external</code> was redesigned to avoid all unix system calls and work entirely through the Apache API.  In theory it should now work on any operating system supported by Apache, including Windows.  However, I do not know that anyone has tried this.  If you experiment with this, please let us know the results.<br>
+<h3>Windows Support</h3>
+Version 3.3.3 builds upon work done in 3.2.0 and 3.3.2 to get mod_authnz_external working on Windows. The latest master also includes a Windows-specific nmake makefile, <code>Makefile.win</code>. This is recent code, so if you experiment with this, please let us know of any problems you encounter.<br>
+<br>
+<h3>OS2, Netware, etc</h3>
+Version 3.2.0 of <code>mod_authnz_external</code> was redesigned to avoid all unix system calls and work entirely through the Apache API.  In theory it should now work on any operating system supported by Apache.  However, I do not know that anyone has tried this.  If you experiment with this, please let us know the results.<br>
 <br>
 <h3>Digest Authentication</h3>
 <code>Mod_authnz_external</code> does <b>not</b> work with digest authentication.  It is unlikely that anyone would actually want to do this.  In digest authentication, the password is one-way encrypted before it is sent by the browser to the http server. It is only possible to check the validity of that password, if the password database contains either plain text passwords or passwords encrypted by exactly the method defined in the digest authentication standard.  If the database used some other one-way encryption method, then there would be no way to tell whether or not the password sent from the browser and the one in the database matched. So digest authentication could not be used with most reasonable authentication databases (storing plain text passwords is <i>not</i> reasonable). Digest authentication out of a Unix password database is impossible, for example.<br>
