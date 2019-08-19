@@ -24,7 +24,9 @@ Before installing, note the following:
 
   * If you want to use `mod_authnz_external` with a hard-coded internal authentication function rather than with an external authenticator, then follow the [Hard Code Installation instructions](HardCode) before follow the instructions on this page.
 
-  * Starting with version 3.2.x, mod\_authnz\_external is designed to work on any platform supported by Apache.  Previous versions were Unix-only.  So mod\_authnz\_external might work on Windows, but the author doesn't really do Windows development and doesn't even own a Windows C compiler.  So it has not been tested at all, no pre-compiled Windows code is available, and there are no installation instructions for non-Unix platforms.  If you figure any of this out, please consider contributing your findings.
+  * Version 3.3.3 builds upon work done in 3.2.0 and 3.3.2 to get mod_authnz_external working on Windows. The latest master also includes a Windows-specific nmake makefile, <code>Makefile.win</code>. This is recent code, so if you experiment with this, please let us know of any problems you encounter.<br>
+
+  * Starting with version 3.2.x, mod\_authnz\_external is designed to work on any platform supported by Apache.  Previous versions were Unix-only.  There are no installation instructions for non-Unix platforms other than Windows.  If you figure any of this out, please consider contributing your findings.
 
   * There are two ways of installing mod\_authnz\_external on a Unix system.
     1. You can statically link it with Apache.  This requires rebuilding Apache in such a way that 'mod\_authnz\_external' will be compiled in.  This is rarely done in modern Apache installations, but might be done if you want to get slightly better performance.
@@ -36,7 +38,7 @@ Before installing, note the following:
 
 ### Windows builds ###
 
-* <u>Skip the instructions below, they are for Unix-based systems (e.g. linux, MacOS) only.</u><br/>
+* <u><b>Skip</b> the instructions below, they are for Unix-based systems (e.g. linux, MacOS) only.</u><br/>
 * Instead, use the nmake makefile <code>Makefile.win</code> in the master branch.
 
 ### (1) Check if Dynamically Loaded Modules are Supported ###
