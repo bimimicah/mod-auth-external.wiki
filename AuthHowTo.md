@@ -187,8 +187,9 @@ In the "environment" method, the arguments are passed in environment variables. 
 
 In all cases (pipe or environment method, password or group authentication), the following additional environment variables will be supplied to the authenticator:
 
-| AUTHTYPE | either "PASS" or "GROUP" depending on whether we are doing password or group authentication.  This is handy if you are using one program to do both. |
+| Environment Variable | Description |
 |:---------|:-----------------------------------------------------------------------------------------------------------------------------------------------------|
+| AUTHTYPE | either "PASS" or "GROUP" depending on whether we are doing password or group authentication.  This is handy if you are using one program to do both. |
 | CONTEXT | a string whose value is set by an "AuthExternalContext" directive in the .htaccess file or "`<Directory>`" block for the directory.  This can be used to select different authentication behaviors in different directories.  It is undefined if there is no "AuthExternalContext" directive. |
 | IP | the client's ip-address. |
 | HOST | the client's host name, if Apache has "`HostnameLookups` On". |
@@ -205,7 +206,7 @@ Note that using IP addresses to track a user through your site is not reliable. 
 
 The PATH environment variable passed to the authenticator is just whatever PATH was in effect when Apache was launched, and may differ if the server was launched automatically during a reboot or manually by an admin. Probably your program should set its own PATH if it needs one.
 
-The COOKIE environment variable contains all cookies set in the current request.  This has the same format as the HTTP\_COOKIES ("`key=val;key=val`") passed to a CGI program.  This should be used with caution.  Cookies come from the user's computer and might have been created, editted or deleted by the user rather than your website.  This severely limits their use for authentication.  It is not possible to set cookies from an authentication module.
+The COOKIE environment variable contains all cookies set in the current request.  This has the same format as the HTTP\_COOKIES ("`key=val;key=val`") passed to a CGI program.  This should be used with caution.  Cookies come from the user's computer and might have been created, editted or deleted by the user rather than your website.  This severely limits their use for authentication.  **It is not possible to set cookies from an authentication module**, including session cookies such as those used in PHP or other systems.
 
 The URI variable is there because various people want it.  Mostly it is useful not for authentication ("who is this person?") but for access control ("is this person permitted to do this?"), and good design usually dictates separating those functions.  Strictly speaking, an authenticator is not the right place to be doing access control.  Furthermore, in mod\_authnz\_external 3.3.0 and later requests to new URI's within the same authentication configuration may not always trigger a re-authentication. This will never happen for sub-requests (like an internal redirection or a server-side-include) and may not happen for other requests if you use mod\_authz\_socache. So really the URI should only be used for logging, not for anything that effects whether you accept the request or not.
 
